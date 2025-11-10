@@ -1,0 +1,209 @@
+/* Base Styling and Typography (Using a dark canvas) */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: #1a1a1a; /* خلفية سوداء داكنة */
+    color: #ffffff; /* نصوص بيضاء */
+}
+
+/* Color Variables */
+:root {
+    --dark-bg: #1a1a1a;
+    --neon-green: #90ee90; /* لون أخضر نيون فاتح (Lime Green) */
+    --primary-white: #ffffff;
+    --dark-button: #2c2c2c; /* لون داكن للأزرار/الخلفيات */
+}
+
+/* 1. Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: transparent; /* جعل الشريط شفافاً */
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--neon-green);
+    letter-spacing: 1px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--primary-white);
+    margin: 0 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.nav-links a:hover {
+    opacity: 1;
+    color: var(--neon-green);
+}
+
+.user-actions a {
+    color: var(--primary-white);
+    margin-left: 20px;
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+/* 2. Hero Section - التدرج اللوني والخلفية الدرامية */
+.hero-section {
+    position: fixed; /* لتغطية الشاشة بالكامل */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* الخلفية المتدرجة الأساسية - يشبه تأثير Nike */
+    background: radial-gradient(circle at center, #2e4d2e 0%, #1a1a1a 80%);
+    /* إضافة اللون الأخضر النيون في وسط الشاشة */
+    z-index: 1;
+}
+
+.product-info-wrapper {
+    position: relative;
+    max-width: 1400px;
+    height: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5; /* لضمان ظهور المحتوى فوق الخلفية */
+}
+
+/* ------------------------------------------
+   (A) التأثير البصري للشعار الضخم في الخلفية 
+   ------------------------------------------ */
+.product-info-wrapper::before {
+    content: "P"; /* يمكن استبداله بحرف من الشعار أو شعار وهمي */
+    position: absolute;
+    font-size: 60vw; /* حجم ضخم جداً */
+    font-weight: 900;
+    color: rgba(144, 238, 144, 0.1); /* نيون أخضر شفاف */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-10deg);
+    z-index: 2;
+    pointer-events: none;
+}
+
+
+/* ------------------------------------------
+   (B) صورة المنتج في المنتصف 
+   ------------------------------------------ */
+.shoe-image-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-10deg);
+    z-index: 3;
+    width: 70%;
+    max-width: 900px;
+}
+
+.main-shoe-img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 20px rgba(144, 238, 144, 0.5)); /* ظل نيون خفيف */
+}
+
+/* ------------------------------------------
+   (C) تفاصيل السعر والشراء (أسفل اليسار) 
+   ------------------------------------------ */
+.price-cta-area {
+    position: absolute;
+    bottom: 10%;
+    left: 8%; /* يوضع يساراً */
+    z-index: 4;
+}
+
+.shoe-name {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.price {
+    display: inline-block;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--neon-green);
+    margin-right: 20px;
+}
+
+.buy-button {
+    text-decoration: none;
+    color: var(--dark-bg);
+    background-color: var(--neon-green);
+    padding: 10px 25px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+.buy-button:hover {
+    background-color: #aaf0aa; /* لون أفتح عند التحويم */
+}
+
+/* ------------------------------------------
+   (D) أزرار التنقل الجانبية (Slider Arrows) 
+   ------------------------------------------ */
+.slider-arrows {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 30px;
+    z-index: 4;
+}
+
+.arrow {
+    font-size: 2rem;
+    color: var(--primary-white);
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.arrow:hover {
+    opacity: 1;
+    color: var(--neon-green);
+}
+
+/* ------------------------------------------
+   (E) أيقونات التواصل الاجتماعي (الجانب الأيمن) 
+   ------------------------------------------ */
+.social-icons {
+    position: absolute;
+    right: 30px; /* على اليمين */
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    z-index: 4;
+}
+
+.social-icons a {
+    color: var(--primary-white);
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity 0.2s, color 0.2s;
+}
+
+.social-icons a:hover {
+    opacity: 1;
+    color: var(--neon-green);
+}
